@@ -1,0 +1,206 @@
+# Tipo genérico para todos los bloques de contenido
+type ContentBlock {
+  id: ID!
+  type: String!
+  data: JSON!
+  metadata: JSON
+}
+
+# Tokens de color
+type ColorTokens {
+  primary: String!
+  secondary: String!
+  accent: String!
+  background: String!
+  surface: String!
+  text: TextColors!
+  border: String!
+  error: String!
+  warning: String!
+  success: String!
+  info: String!
+}
+
+# Colores de texto
+type TextColors {
+  primary: String!
+  secondary: String!
+  disabled: String!
+}
+
+# Familias de fuentes
+type FontFamily {
+  primary: String!
+  secondary: String!
+  monospace: String!
+}
+
+# Tamaños de fuente
+type FontSize {
+  xs: String!
+  sm: String!
+  base: String!
+  lg: String!
+  xl: String!
+  xl2: String!
+  xl3: String!
+  xl4: String!
+}
+
+# Pesos de fuente
+type FontWeight {
+  light: Int!
+  normal: Int!
+  medium: Int!
+  semibold: Int!
+  bold: Int!
+}
+
+# Alturas de línea
+type LineHeight {
+  tight: Float!
+  normal: Float!
+  relaxed: Float!
+}
+
+# Tokens de tipografía
+type TypographyTokens {
+  fontFamily: FontFamily!
+  fontSize: FontSize!
+  fontWeight: FontWeight!
+  lineHeight: LineHeight!
+}
+
+# Tokens de espaciado
+type SpacingTokens {
+  xs: String!
+  sm: String!
+  md: String!
+  lg: String!
+  xl: String!
+  xl2: String!
+  xl3: String!
+  xl4: String!
+}
+
+# Tokens de breakpoints
+type BreakpointTokens {
+  sm: String!
+  md: String!
+  lg: String!
+  xl: String!
+  xl2: String!
+}
+
+# Tokens de sombras
+type ShadowTokens {
+  sm: String!
+  md: String!
+  lg: String!
+  xl: String!
+}
+
+# Anchos de borde
+type BorderWidth {
+  thin: String!
+  medium: String!
+  thick: String!
+}
+
+# Radios de borde
+type BorderRadius {
+  none: String!
+  sm: String!
+  md: String!
+  lg: String!
+  full: String!
+}
+
+# Tokens de bordes
+type BorderTokens {
+  width: BorderWidth!
+  radius: BorderRadius!
+}
+
+# Design tokens
+# Tokens de animación
+type AnimationDurationTokens {
+  fast: String!
+  normal: String!
+  slow: String!
+  slower: String!
+}
+
+type AnimationEasingTokens {
+  linear: String!
+  easeIn: String!
+  easeOut: String!
+  easeInOut: String!
+  bounce: String!
+}
+
+type AnimationKeyframeTokens {
+  fadeIn: String!
+  fadeOut: String!
+  slideUp: String!
+  slideDown: String!
+  pulse: String!
+}
+
+type AnimationTokens {
+  duration: AnimationDurationTokens!
+  easing: AnimationEasingTokens!
+  keyframes: AnimationKeyframeTokens!
+}
+
+# Tokens de z-index
+type ZIndexTokens {
+  base: Int!
+  dropdown: Int!
+  sticky: Int!
+  fixed: Int!
+  modal: Int!
+  popover: Int!
+  tooltip: Int!
+  toast: Int!
+}
+
+# Tokens de transición
+type TransitionTokens {
+  all: String!
+  colors: String!
+  opacity: String!
+  shadow: String!
+  transform: String!
+  width: String!
+  height: String!
+}
+
+type DesignTokens {
+  colors: ColorTokens!
+  typography: TypographyTokens!
+  spacing: SpacingTokens!
+  breakpoints: BreakpointTokens!
+  shadows: ShadowTokens!
+  borders: BorderTokens!
+  animations: AnimationTokens!
+  zIndex: ZIndexTokens!
+  transitions: TransitionTokens!
+}
+
+# Configuración de tema
+type ThemeConfig {
+  designTokens: DesignTokens!
+  customProperties: JSON
+}
+
+
+
+# Tipo JSON personalizado
+scalar JSON
+
+# Queries disponibles
+type Query {
+  # Obtener contrato completo como JSON (sin necesidad de especificar campos)
+  getFullContract(sku: String!): JSON!
+}
