@@ -200,7 +200,11 @@ type ThemeConfig {
 scalar JSON
 
 # Queries disponibles
+type ContentResult {
+  html: String!
+}
+
 type Query {
-  # Obtener contrato completo como JSON (sin necesidad de especificar campos)
-  getFullContract(sku: String!): JSON!
+  # Obtener contenido HTML simulado por productId
+  getContent(productId: String!): ContentResult!
 }
